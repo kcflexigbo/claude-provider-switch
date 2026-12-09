@@ -71,6 +71,7 @@ cc-run ark --add-dir ~/projects/api
 | `ark` | `https://ark.cn-beijing.volces.com/api/compatible` | `deepseek-v4-1-flash-261017` |
 | `deepseek` | `https://api.deepseek.com/anthropic` | `deepseek-flash[1m]` |
 | `syns` | `https://syns.onesyn.ai:18080` | `gpt-6.1-sol` |
+| `meta-ember` | `https://openrouter.ai/api` | `meta/muse-ember-1.1:free` |
 | `custom` | you supply | you supply |
 
 ### About the `syns` gateway
@@ -97,6 +98,13 @@ model window is 1,050,000 with 922K max input. Note that OpenAI prices requests
 above 272K input at 2x input / 1.5x output, so stay under 272K if cost matters.
 
 The endpoints are public URLs, so they ship with the package. **API keys never do.**
+
+### About `meta-ember` (Muse Ember 1.1)
+
+Served through OpenRouter's Anthropic-compatible `/api/v1/messages` endpoint. The
+free variant is capped at 20 requests/minute and 50 requests/day (1,000/day after a
+$10 lifetime credit purchase), and there is no paid OpenRouter slug yet. Reasoning
+is mandatory, so lower `--effort` (for example `--effort low`) if responses feel slow.
 
 ## What a profile looks like
 

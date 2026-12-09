@@ -39,6 +39,7 @@ try {
 
   run('cc-setup.js', ['--provider', 'ark', '--key', 'test-key-abcdef123456', '--no-set-default', '--force']);
   run('cc-setup.js', ['--provider', 'deepseek', '--key', 'ds-key-abcdef123456', '--no-set-default', '--force']);
+  run('cc-setup.js', ['--provider', 'meta-ember', '--key', 'or-key-abcdef123456', '--no-set-default', '--force']);
 
   const dir = path.join(tmp, '.claude', 'providers');
   const arkFile = path.join(dir, 'ark.json');
@@ -71,6 +72,12 @@ try {
   check('meta records skipPermissions', () => {
     const meta = JSON.parse(fs.readFileSync(arkMeta, 'utf8'));
     if (meta.skipPermissions !== true) throw new Error('expected true');
+  });
+
+  check('meta-ember profile', () => {
+    const m = JSON.parse(fs.readFileSync(path.join(dir, 'meta-ember.json'), 'utf8'));
+    if (m.env.ANTHROPIC_BASE_URL !== 'https://openrouter.ai/api') throw new Error(m.env.ANTHROPIC_BASE_URL);
+    if (m.model !== 'meta/muse-ember-1.1:free') throw new Error(m.model);
   });
 
   check('cc-list shows both', () => {
