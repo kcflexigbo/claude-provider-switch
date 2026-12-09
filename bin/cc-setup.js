@@ -91,6 +91,7 @@ async function main() {
         { label: PRESETS.ark.label, hint: '  (DeepSeek V4.1 Flash)', value: 'ark' },
         { label: PRESETS.deepseek.label, hint: '', value: 'deepseek' },
         { label: PRESETS.syns.label, hint: '  (GPT-6 / Grok)', value: 'syns' },
+        { label: PRESETS['meta-ember'].label, hint: '  (Muse Ember 1.1)', value: 'meta-ember' },
         ...existing
           .filter((p) => !PRESETS[p.name])
           .map((p) => ({
